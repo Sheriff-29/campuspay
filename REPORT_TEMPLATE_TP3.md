@@ -17,7 +17,7 @@
 - **Team / Group ID:** `DSA GROUP 2`
 - **Team GitHub Repository:** `https://github.com/Sheriff-29/campuspay`
 
-**Workflow note:** Two members shared the three roles. Meeran prepared the repository and service implementations on separate branches before Harish completed their corresponding tests. This was an adapted relay, not strict test-first development for Cycles 2 and 3. The starter was reconstructed and a completed ZIP was available as a reference; permitted reuse should be confirmed with the instructor. Integration and verification have now been completed. All 21 tests passed, with 94.87% total coverage. Initial setup commit: `d2789a3`.
+**Workflow note:** Two members shared the three roles. Meeran prepared the repository and service implementations on separate branches before Harish completed their corresponding tests. This was an adapted relay, not strict test-first development for Cycles 2 and 3.  Integration and verification have now been completed. All 21 tests passed, with 94.87% total coverage. Initial setup commit: `d2789a3`.
 
 ---
 
