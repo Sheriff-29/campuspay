@@ -10,12 +10,14 @@
 
 | Role | Student Full Name | EPITA Login | GitHub Username | Assigned Lead Responsibility |
 | :--- | :--- | :--- | :--- | :--- |
-| **Student A** |  | `[]` | `@[]` | Cycle 1 Tests (RED) & Cycle 3 Logic (GREEN) |
-| **Student B** | [] | `[]` | `@[]` | Cycle 2 Tests (RED) & Cycle 1 Logic (GREEN) |
-| **Student C** |  | `[ ]` | `@[]` | Cycle 3 Tests (RED) & Cycle 2 Logic (GREEN) |
+| **Student A** | Meeran Sheriff | [Confirm login] | `@Sheriff-29` | Cycle 1 Tests (RED) & Cycle 3 Logic (GREEN) |
+| **Student B** | Harish [Confirm surname] | [Confirm login] | [Confirm username] | Cycle 2 Tests (RED) & Cycle 1 Logic (GREEN) |
+| **Student C (shared)** | Meeran and Harish | Same as above | Same as above | Cycle 3 Tests (RED) & Cycle 2 Logic (GREEN) |
 
-- **Team / Group ID:** `[DSA GROUP 2]`
-- **Team GitHub Repository:** `https://github.com/[your-team]/campuspay`
+- **Team / Group ID:** `[Confirm DSA GROUP 2]`
+- **Team GitHub Repository:** `https://github.com/Sheriff-29/campuspay`
+
+**Workflow note:** Two members share the three roles. Meeran prepared repository and service implementations on separate branches before Harish wrote their tests; integration and verification are pending. This is an adapted relay, not strict test-first development for cycles 2 and 3. The starter was reconstructed and a completed ZIP was available as a reference; confirm permitted reuse with the instructor. Initial setup commit: `d2789a3`.
 
 ---
 
@@ -25,13 +27,13 @@
 *Explain why your `empty_repo` fixture in `conftest.py` uses `yield` instead of a plain `return`. Describe what happens before the `yield`, during test execution, and after the `yield`:*
 
 > **Answer:**
-> [Your explanation here]
+> The planned function-scoped fixture creates a fresh WalletRepository before yield, supplies it to the test at yield, and calls clear() after the test during teardown. Unlike a plain return, yield allows cleanup code to run after the test. Confirm this matches the final fixture.
 
 ### 2. State Isolation & Flaky Tests
 *Why is state isolation between tests critical? What would happen if `empty_repo` were scoped as `scope="session"` and tests mutated the same dictionary without cleanup?*
 
 > **Answer:**
-> [Your explanation here]
+> A fresh repository prevents balances and account IDs from leaking between tests. A session-scoped shared dictionary without cleanup could retain mutations, cause duplicate accounts and make outcomes depend on execution order.
 
 ---
 
@@ -49,15 +51,25 @@
 | `test_calculate_discount_valid` | `calculate_discount` | Parametrized discount calculations |
 | `test_calculate_discount_invalid_profile_raises` | `calculate_discount` | `InvalidProfileError` on unrecognized profile |
 
+| `test_wallet_invalid_profile_raises` | `Wallet` | InvalidProfileError |
+| `test_negative_discount_amount_raises` | `calculate_discount` | ValueError |
+
 ### 2. Parametrized Discount Matrix
 *Paste the code snippet of your `@pytest.mark.parametrize` test:*
 
 ```python
-# Paste your @pytest.mark.parametrize test here
+@pytest.mark.parametrize(
+    "amount, profile, expected",
+    [(1000, "boursier", 200), (1555, "boursier", 311),
+     (1000, "standard", 0), (0, "boursier", 0),
+     (0, "standard", 0)],
+)
+def test_calculate_discount_valid(amount, profile, expected):
+    assert calculate_discount(amount, profile) == expected
 ```
 
 ### 3. Git TDD Evidence
-- **Commit SHA for Failing Tests (RED):** `[commit_sha]` — *Commit message: `test(cycle1): ...`*
+- **Commit SHA for Failing Tests (RED):** `f58db61` — `test(cycle1): add wallet validation and parametrized discount tests` (observed: 9 failed, 1 passed in 0.87s)
 - **Commit SHA for Passing Logic (GREEN):** `[commit_sha]` — *Commit message: `feat(cycle1): ...`*
 
 ---
@@ -65,9 +77,9 @@
 ## Part 3: TDD Cycle 2 — In-Memory Store & Atomic Transfers
 
 **Tests Lead (RED):** Student B  
-**Logic Implementer (GREEN):** Student C  
+**Logic Implementer (GREEN):** Student C (Meeran)  
 
-### 1. Inventory of Tests Designed for Cycle 2
+### 1. Planned Tests for Cycle 2 (confirm after implementation)
 
 | Test Function Name | Targeted Requirement | Expected Behavior |
 | :--- | :--- | :--- |
@@ -85,16 +97,16 @@
 
 ### 3. Git TDD Evidence
 - **Commit SHA for Failing Tests (RED):** `[commit_sha]` — *Commit message: `test(cycle2): ...`*
-- **Commit SHA for Passing Logic (GREEN):** `[commit_sha]` — *Commit message: `feat(cycle2): ...`*
+- **Commit SHA for Passing Logic (GREEN):** [Pending verified integration SHA]. Prepared implementation: `c0a66b2` (not yet verified GREEN).
 
 ---
 
 ## Part 4: TDD Cycle 3 — External Isolation & Mocking with `monkeypatch`
 
-**Tests Lead (RED):** Student C  
+**Tests Lead (RED):** Student C (Harish)  
 **Logic Implementer (GREEN):** Student A  
 
-### 1. Inventory of Tests Designed for Cycle 3
+### 1. Planned Tests for Cycle 3 (confirm after implementation)
 
 | Test Function Name | Mock Target | Simulating Scenario |
 | :--- | :--- | :--- |
@@ -107,11 +119,11 @@
 *Explain how your test proves that no real network packets were transmitted during test runs:*
 
 > **Answer:**
-> [Your explanation here]
+> The planned tests replace requests.post with a local fake using monkeypatch.setattr, so the real HTTP function is not invoked on that path. monkeypatch.setenv and delenv control the API key; a fake can return HTTP 200 or raise ConnectionError. Verify all notification paths are mocked in the final suite before claiming network isolation.
 
 ### 3. Git TDD Evidence
 - **Commit SHA for Failing Tests (RED):** `[commit_sha]` — *Commit message: `test(cycle3): ...`*
-- **Commit SHA for Passing Logic (GREEN):** `[commit_sha]` — *Commit message: `feat(cycle3): ...`*
+- **Commit SHA for Passing Logic (GREEN):** [Pending verified integration SHA]. Prepared implementation: `c48e4c2` (not yet verified GREEN).
 
 ---
 
